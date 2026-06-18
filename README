@@ -1,0 +1,44 @@
+Đây là bài test hoàn thiện giao diện và logic chức năng cho cửa hàng sách trực tuyến **Pages & Co.** Dự án được xây dựng bằng giải pháp mã nguồn tối ưu, thuần túy giúp tối ưu hóa hiệu năng, tốc độ tải trang và tổ chức cấu trúc component linh hoạt.
+
+## 📱 Các Màn Hình Đã Hoàn Thành (Screens)
+
+1. **Trang Chủ (Home - `index.html`):**
+   * Hiển thị giao diện tổng quan của tiệm sách, các biểu ngữ chào mừng và danh mục sách nổi bật.
+   * Tích hợp thanh điều hướng Header thông minh dạng Web Component dùng chung.
+2. **Trang Danh Mục Sách (Shop All - `all-books.html`):**
+   * Hiển thị toàn bộ danh sách các đầu sách có trong cửa hàng lấy từ nguồn dữ liệu Mock Data.
+3. **Trang Chi Tiết Sách (Book Detail - `book-detail.html`):**
+   * Hiển thị thông tin chi tiết của từng cuốn sách (Tên sách, tác giả, giá tiền, ảnh bìa).
+   * Tích hợp nút **Add to Bag** để thêm sản phẩm vào giỏ hàng và truyền tham số `id` qua URL.
+4. **Trang Giỏ Hàng & Thanh Toán (Checkout - `checkout.html`):**
+   * Giao diện liệt kê chi tiết danh sách các sản phẩm đang có trong giỏ hàng thực tế.
+   * Cột tóm tắt đơn hàng (**Order Summary**) hiển thị chi tiết các khoản chi phí và tổng tiền thanh toán.
+
+---
+
+## ⚙️ Các Chức Năng Đã Hoàn Thiện (Features)
+
+* **Web Components (Modular Design):** Đóng gói cấu trúc thanh Header chung và Sign-in Modal thành một Custom Element `<main-header>` độc lập. Giúp quản lý mã nguồn tập trung, sửa một nơi - áp dụng toàn bộ hệ thống các trang.
+* **Đồng Bộ Giỏ Hàng Toàn Diện (Cart Synchronization):** Khởi tạo hệ thống quản lý trạng thái giỏ hàng dưới dạng mảng đối tượng dữ liệu. Tự động đồng bộ số lượng vật phẩm hiển thị trên số Badge (`bag-badge`) của thanh Header ở tất cả các trang ngay khi tải.
+* **Trang Giỏ Hàng Động (Dynamic Checkout Logic):**
+   * Tự động bóc tách tham số `?id=` từ URL để kiểm tra và nạp sản phẩm mới từ `BOOKS_DATA`.
+   * Hiển thị danh sách động các đầu sách đã chọn bằng cách duyệt mảng, thay vì dùng dữ liệu cứng (hardcoded).
+   * Tích hợp bộ tăng giảm số lượng sản phẩm (Tăng `+` / Giảm `-` / Xóa hoàn toàn `Remove`) áp dụng cơ chế **Event Delegation** để tối ưu hiệu năng bắt sự kiện.
+   * Tự động tính toán lại hóa đơn theo thời gian thực bao gồm: `Subtotal`, `Shipping Fee` (Miễn phí từ $35, dưới $35 tính $4.99), và `Total`.
+* **Hộp Thoại Đăng Nhập (Sign-in Modal Popup):**
+   * Thiết kế popup đăng nhập chuẩn mẫu giao diện tinh tế, hỗ trợ hiệu ứng đóng/mở (Fade & Scale) mượt mà bằng CSS Class (`.active`).
+   * Đưa phần nhận diện thương hiệu (Logo tròn `P` & Tiêu đề `Welcome back`) căn lề trái (`text-align: left` / `margin-right: auto`) chuẩn Pixel-perfect theo mẫu thiết kế.
+   * Tích hợp tính năng đóng nhanh tiện lợi khi bấm dấu `×` hoặc click lệch ra ngoài vùng nền tối (Overlay).
+* **Cơ Chế Chống Trùng Lặp & Giữ Trạng Thái (State Persistence):**
+   * Sử dụng `localStorage` để lưu trữ dữ liệu giỏ hàng, loại bỏ hoàn toàn lỗi tự động tăng số lượng ảo hoặc tự hồi sinh sách cũ khi người dùng bấm F5 hoặc chuyển trang quay lại từ nút Header.
+   * Đồng bộ dọn sạch kho dữ liệu ngay lập tức khi mảng giỏ hàng trở về rỗng (`cart.length === 0`).
+
+---
+
+## 🛠️ Công Nghệ Sử Dụng (Tech Stack)
+
+* **HTML5:** Xây dựng cấu trúc ngữ nghĩa chuẩn chỉnh (Semantic Tags) cho toàn bộ ứng dụng.
+* **CSS3 (Modern Layouts & Variables):** Sử dụng Flexbox, Grid Layout, Box Shadow và CSS Variables để thiết kế giao diện Responsive, đồng bộ bảng màu cổ điển theo đúng tinh thần thương hiệu.
+* **Vanilla JavaScript (ES6+):** Xử lý logic tương tác DOM thuần túy, bóc tách chuỗi URL (`URLSearchParams`), quản lý mảng (`.find()`, `.filter()`, `.forEach()`), không sử dụng thư viện hay framework ngoài (React/Vue) để tối ưu dung lượng và tốc độ xử lý của trình duyệt.
+* **Web Components API:** Tận dụng tính năng `customElements.define` tiêu chuẩn của trình duyệt để đóng gói giao diện Header & Modal thành thẻ tag tự chế `<main-header>`.
+* **Web Storage API (Local Storage):** Quản lý, lưu trữ cấu trúc trạng thái giỏ hàng thực tế ở phía Client.
