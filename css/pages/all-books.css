@@ -1,0 +1,97 @@
+/* css/pages/all-books.css */
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.breadcrumb a:hover {
+    color: var(--text-dark);
+}
+
+.breadcrumb span {
+    margin: 0 6px;
+    opacity: 0.5;
+}
+
+.page-title-block {
+    margin-bottom: 32px;
+}
+
+.all-books-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.books-counter {
+    font-size: 13.5px;
+    color: var(--text-muted);
+}
+
+/* ================= THANH FILTER & SORT NGANG ================= */
+.filter-sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(43, 26, 22, 0.08);
+    padding-bottom: 16px;
+    gap: 20px;
+}
+
+/* Cụm nút bấm bên trái */
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tab-btn {
+    background-color: transparent;
+    border: 1px solid rgba(43, 26, 22, 0.1);
+    color: var(--text-dark);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: rgba(43, 26, 22, 0.04);
+    border-color: rgba(43, 26, 22, 0.2);
+}
+
+/* Nút được bấm chọn biến thành màu đỏ gạch như hình mẫu */
+.tab-btn.active {
+    background-color: #A64B2A;
+    border-color: #A64B2A;
+    color: var(--white);
+}
+
+/* Cụm ô Select bên phải */
+.sort-dropdown-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.sort-dropdown-block select {
+    padding: 6px 12px;
+    border: 1px solid rgba(43, 26, 22, 0.15);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    outline: none;
+    cursor: pointer;
+}

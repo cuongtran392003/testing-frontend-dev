@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pages & Co</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- header -->
+    <main-header></main-header>
+    <main class="container page-home">
+        <!-- hero banner -->
+        <section class="hero-section">
+            <div class="hero-banner">
+
+                <button class="slider-arrow arrow-left" aria-label="Previous slide">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                <div class="hero-content">
+                    <span class="hero-subtitle">STAFF FAVOURITES</span>
+                    <h1 class="hero-title">The shelves<br>we keep<br>coming back to</h1>
+                    <p class="hero-description">Our booksellers pick the titles they can't stop pressing into customers'
+                        hands.</p>
+                    <a href="all-books.html" class="btn-hero-action">Browse bestsellers</a>
+                </div>
+
+                <button class="slider-arrow arrow-right" aria-label="Next slide">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <div class="slider-dots">
+                    <span class="dot"></span>
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- browse by genre -->
+        <section class="genre-section">
+            <span class="section-subtitle">FIND YOUR SHELF</span>
+            <h2 class="section-title">Browse by genre</h2>
+
+            <div class="genre-grid">
+
+                <a href="#" class="genre-card genre-fiction">
+                    <h3 class="genre-name">Fiction</h3>
+                    <span class="genre-count">3 titles</span>
+                </a>
+
+                <a href="#" class="genre-card genre-mystery">
+                    <h3 class="genre-name">Mystery</h3>
+                    <span class="genre-count">2 titles</span>
+                </a>
+
+                <a href="#" class="genre-card genre-scifi">
+                    <h3 class="genre-name">Sci-Fi</h3>
+                    <span class="genre-count">2 titles</span>
+                </a>
+
+                <a href="#" class="genre-card genre-poetry">
+                    <h3 class="genre-name">Poetry</h3>
+                    <span class="genre-count">2 titles</span>
+                </a>
+
+                <a href="#" class="genre-card genre-children">
+                    <h3 class="genre-name">Children</h3>
+                    <span class="genre-count">2 titles</span>
+                </a>
+
+                <a href="#" class="genre-card genre-nonfiction">
+                    <h3 class="genre-name">Non-fiction</h3>
+                    <span class="genre-count">2 titles</span>
+                </a>
+
+            </div>
+        </section>
+        <!-- featured this month -->
+        <section class="featured-section">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">EDITOR'S PICKS</span>
+                    <h2 class="section-title">Featured this month</h2>
+                </div>
+                <a href="all-books.html" class="view-all-link">View all &rarr;</a>
+            </div>
+
+            <div class="books-grid" id="featured-books-grid">
+            </div>
+        </section>
+
+        <!-- promo section -->
+        <section class="promo-section">
+            <div class="promo-banner">
+
+                <div class="promo-content">
+                    <span class="promo-subtitle">THE READING ROOM</span>
+                    <h2 class="promo-title">Free shipping on every order over $35</h2>
+                    <p class="promo-description">Plus 15% off your first month and a weekly recommendation picked just
+                        for you.</p>
+                </div>
+
+                <div class="promo-action">
+                    <a href="#" class="btn-promo-join">Join free</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- best sellers -->
+        <section class="bestsellers-section" style="padding-top: 40px; padding-bottom: 40px;">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">MOST LOVED</span>
+                    <h2 class="section-title">Bestsellers</h2>
+                </div>
+                <a href="all-books.html" class="view-all-link">View all &rarr;</a>
+            </div>
+
+            <div class="books-grid" id="bestsellers-books-grid">
+            </div>
+        </section>
+
+        <!-- new arrivals -->
+        <section class="new-arrivals-section" style="padding-top: 40px; padding-bottom: 60px;">
+            <div class="section-header">
+                <div>
+                    <span class="section-subtitle">HOT OFF THE PRESS</span>
+                    <h2 class="section-title">New arrivals</h2>
+                </div>
+                <a href="all-books.html" class="view-all-link">View all &rarr;</a>
+            </div>
+
+            <div class="books-grid grid-4-cols" id="new-arrivals-books">
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <main-footer></main-footer>
+
+    <script src="js/components/MainHeader.js"></script>
+    <script src="js/components/MainFooter.js"></script>
+    <script src="js/cart-sync.js"></script>
+    <script src="js/mockData.js"></script>
+    <script src="js/pages/home.js"></script>
+</body>
+
+</html>

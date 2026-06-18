@@ -1,0 +1,203 @@
+/* css/pages/book-detail.css */
+
+.book-detail-container {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    /* Cột trái chứa bìa rộng cố định 400px */
+    gap: 60px;
+    margin-top: 32px;
+    align-items: start;
+}
+
+/* --- Cột bên trái: Bìa phóng to --- */
+.detail-cover-wrapper .book-cover {
+    height: 520px;
+    /* Độ cao lớn để làm nổi bật phôi sách */
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 12px 36px rgba(43, 26, 22, 0.15);
+}
+
+.detail-cover-wrapper .cover-title {
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.detail-cover-wrapper .cover-author {
+    font-size: 16px;
+}
+
+/* --- Cột bên phải: Toàn bộ thông tin chữ --- */
+.detail-info-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-genre-badge {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    color: #A64B2A;
+    border: 1px solid rgba(166, 75, 42, 0.2);
+    padding: 2px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.detail-title {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    line-height: 1.1;
+}
+
+.detail-author {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+/* Cụm meta phụ hàng ngang */
+.detail-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.detail-meta-row .rating {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.detail-meta-row .rating i {
+    color: #FFD700;
+    margin-right: 2px;
+}
+
+.detail-meta-row .divider {
+    opacity: 0.3;
+}
+
+/* Giá bán lẻ */
+.detail-price-row {
+    font-size: 24px;
+    font-weight: 700;
+    color: #7A3B2E;
+    margin-bottom: 24px;
+}
+
+.detail-price-row del {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+/* Đoạn trích dẫn / giới thiệu */
+.detail-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    opacity: 0.9;
+    max-width: 640px;
+    margin-bottom: 32px;
+}
+
+/* Hàng nút bấm */
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.btn-add-to-bag {
+    background-color: #7A3B2E;
+    /* Màu đỏ gạch sẫm đậm đà của nút như hình mẫu */
+    color: var(--white);
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add-to-bag:hover {
+    background-color: #5C2B22;
+}
+
+.btn-wishlist {
+    background: transparent;
+    border: 1px solid rgba(43, 26, 22, 0.2);
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-wishlist:hover {
+    background-color: rgba(43, 26, 22, 0.04);
+    border-color: rgba(43, 26, 22, 0.4);
+}
+
+/* --- Bảng thông số kỹ thuật bên dưới (Specs Grid) --- */
+.detail-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 40px;
+    border-top: 1px solid rgba(43, 26, 22, 0.08);
+    padding-top: 24px;
+    max-width: 640px;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.spec-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.spec-value {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .book-detail-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .detail-cover-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .detail-cover-wrapper .book-cover {
+        width: 100%;
+        max-width: 360px;
+        height: 460px;
+    }
+}

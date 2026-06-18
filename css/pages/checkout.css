@@ -1,0 +1,218 @@
+/* css/pages/checkout.css */
+
+.cart-page-title {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+/* Bố cục lưới 2 cột */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    align-items: start;
+}
+
+/* --- Cột bên trái: Các hộp card sản phẩm ngang --- */
+.cart-items-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    border: 1px solid rgba(43, 26, 22, 0.12);
+    /* Đường viền mỏng bao quanh */
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.cart-item-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-item-cover {
+    width: 48px;
+    height: 68px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.cart-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cart-item-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cart-item-author {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.btn-remove-item {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #A64B2A;
+    /* Màu đỏ gạch đặc trưng của chữ Remove */
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+    padding: 0;
+    margin-top: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-remove-item:hover {
+    text-decoration: underline;
+}
+
+.cart-item-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+/* Bộ điều khiển tăng giảm số lượng nút kén */
+.quantity-controller {
+    display: flex;
+    align-items: center;
+    background-color: #F9F6F0;
+    /* Nền kem nhạt của nút bấm */
+    border: 1px solid rgba(43, 26, 22, 0.1);
+    border-radius: 20px;
+    padding: 4px 12px;
+    gap: 14px;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+.qty-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    min-width: 12px;
+    text-align: center;
+}
+
+.cart-item-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #A64B2A;
+    /* Màu đỏ gạch đậm hiển thị giá tiền */
+    min-width: 60px;
+    text-align: right;
+}
+
+/* --- Cột bên phải: Hộp Order Summary --- */
+.cart-summary-card {
+    background-color: #FBF9F4;
+    /* Lớp nền sáng hơn nhẹ của hộp hóa đơn */
+    border: 1px solid rgba(43, 26, 22, 0.08);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.summary-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.shipping-free {
+    color: var(--text-dark);
+}
+
+.summary-divider {
+    height: 1px;
+    background-color: rgba(43, 26, 22, 0.08);
+    margin: 4px 0;
+}
+
+.summary-row.total-row {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.summary-row.total-row #summary-total {
+    color: #A64B2A;
+    font-size: 18px;
+}
+
+/* Nút bấm đỏ gạch bo góc bo tròn */
+.btn-checkout-submit {
+    display: block;
+    background-color: #7A3B2E;
+    /* Chuẩn mã màu đỏ gạch sẫm của nút bấm ảnh mẫu */
+    color: var(--white);
+    text-align: center;
+    padding: 12px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-checkout-submit:hover {
+    background-color: #5C2B22;
+}
+
+.checkout-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
